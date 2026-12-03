@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function staff() { return request.auth != null
+      && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().active == true; }
+    function sup() { return staff() && me().role in ['supervisor', 'admin']; }
+    function admin() { return staff() && me().role == 'admin'; }
+
+    // ข้อมูลอัตลักษณ์องค์กร ต้องอ่านได้ก่อน login (ห้ามเก็บข้อมูลลับในนี้)
+    match /settings/app { allow read: if true; allow write: if admin(); }
+
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read: if admin();
+      allow create: if admin() && request.resource.data.role in ['user', 'supervisor', 'admin'];
+      // admin ลดสิทธิ์หรือระงับตัวเองไม่ได้
+      allow update: if admin() && request.resource.data.role in ['user', 'supervisor', 'admin']
+        && (uid != request.auth.uid || (request.resource.data.role == 'admin' && request.resource.data.active == true));
+    }
+    match /parameters/{id} { allow read: if staff(); allow create, update: if admin(); }
+
+    match /patients/{id} {
+      allow read: if staff();
+      allow create: if staff() && request.resource.data.hn is string
+        && request.resource.data.firstName is string && request.resource.data.lastName is string;
+      allow update: if sup() && request.resource.data.hn == resource.data.hn;
+    }
+    match /cases/{id} {
+      // get ของเอกสารที่ยังไม่มี ใช้โดย transaction ตอนสร้าง
+      allow read: if staff();
+      allow create: if staff() && request.resource.data.locked == false
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if staff() && request.resource.data.hn == resource.data.hn
+        && (sup() || (resource.data.locked == false
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['values'])));
+    }
+    match /audit/{id} {
+      allow create: if staff() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ts == request.time;
+      allow read: if sup();
+    }
+  }
+}

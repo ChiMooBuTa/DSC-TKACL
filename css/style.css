@@ -1,0 +1,37 @@
+:root{--primary:#0f5c73;--on-primary:#fff;--accent:#d9822b;--bg:#f4f6f8;--card:#fff;--ink:#1b2630;--muted:#64727f;--line:#dde3e8;--ok:#1d7a46;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--primary);color:var(--on-primary);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:4px solid var(--accent)}
+header img,.login img{height:44px;background:#fff;border-radius:8px;padding:3px}
+header .org{flex:1;min-width:180px}header .org b{display:block}header small{opacity:.85}
+nav{display:flex;gap:4px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+main{max-width:1000px;margin:0 auto;padding:16px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:16px;white-space:pre-line}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;min-width:0}
+h2,h3{margin:0 0 10px;line-height:1.3}h2{font-size:20px}h3{font-size:17px}
+button{font:inherit;min-height:42px;padding:6px 14px;border-radius:8px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);cursor:pointer;white-space:nowrap}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+header button.ghost{color:var(--on-primary);border-color:currentColor}
+nav button.on{background:var(--primary);color:var(--on-primary)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;width:100%;min-height:42px;padding:7px 10px;border:1px solid #bcc6cf;border-radius:8px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle}
+input[type=color]{padding:2px;width:80px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+label{display:block;font-size:14px;color:var(--muted)}label>input,label>select,label>textarea{margin-top:3px;color:var(--ink);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-items:start}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1;min-width:200px}
+.mt{margin-top:12px}.muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center;padding:40px}
+.hn{font-size:24px;letter-spacing:1px}
+.field{min-width:0}.field.dirty input,.field.dirty select,.field.dirty textarea{border-color:var(--accent);border-width:2px}
+.warn{color:var(--bad)}
+.badge{display:inline-block;padding:1px 10px;border-radius:99px;background:#e8eef2;font-size:13px}.badge.ok{background:#dcf2e5;color:var(--ok)}
+.demo{background:#fff4d6;color:#6b4e00;text-align:center;padding:6px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.stat{font-size:30px;font-weight:700;color:var(--primary)}
+.login{max-width:380px;margin:6vh auto;padding:0 16px;text-align:center}.login .card{text-align:left}.login img{height:84px}
+#reader{max-width:420px;margin:10px auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:90vw;z-index:9}
+#toast div{background:#1b2630;color:#fff;padding:10px 18px;border-radius:8px;margin-top:6px}#toast div.bad{background:var(--bad)}
